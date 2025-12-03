@@ -35,7 +35,8 @@ def setup_day(day_num, year=2025):
     template_dir = Path("template")
     if template_dir.exists():
         # Create solution.py with the year/day in filename for aocd detection
-        solution_file = day_dir / f"solution_{year}_{day_str}.py"
+        # Format: day{num}_{year}_solution.py (e.g., day1_2025_solution.py)
+        solution_file = day_dir / f"day{day_num}_{year}_solution.py"
         test_file = day_dir / "test_solution.py"
         readme_file = day_dir / "README.md"
 
@@ -52,7 +53,7 @@ def setup_day(day_num, year=2025):
             with open(solution_file, 'w') as f:
                 f.write(content)
 
-            print(f"✓ Created {day_str}/solution_{year}_{day_str}.py")
+            print(f"✓ Created {day_str}/day{day_num}_{year}_solution.py")
 
         # Copy test template
         test_template = template_dir / "test_solution.py"
@@ -93,32 +94,31 @@ def setup_day(day_num, year=2025):
     print(f"\n✓ Day {day_num} setup complete!")
     print(f"\nDirectory structure:")
     print(f"  {day_dir}/")
-    print(f"  ├── solution_{year}_{day_str}.py  (main solution file)")
-    print(f"  ├── test_solution.py              (testing utilities)")
-    print(f"  └── README.md                     (problem notes)")
+    print(f"  ├── day{day_num}_{year}_solution.py  (main solution file)")
+    print(f"  ├── test_solution.py                (testing utilities)")
+    print(f"  └── README.md                       (problem notes)")
     print(f"\nNext steps:")
     print(f"  cd {day_dir}")
-    print(f"  # Edit solution_{year}_{day_str}.py")
-    print(f"  # Run: python solution_{year}_{day_str}.py")
+    print(f"  # Edit day{day_num}_{year}_solution.py")
+    print(f"  # Run: python day{day_num}_{year}_solution.py")
 
     return True
 
 
 def show_filename_tips():
-    """Display information about aocd filename detection"""
+    """Display information about aocd usage"""
     print("\n" + "="*70)
-    print("IMPORTANT: aocd自动检测年份和日期")
+    print("使用 aocd 库 - 明确指定年份和日期（推荐）")
     print("="*70)
-    print("文件名必须包含年份（2015+）和日期（1-25）")
-    print("\n✓ 有效文件名:")
-    print("  - solution_2025_day01.py")
-    print("  - day01_2025.py")
-    print("  - 2025/day01/solution.py")
-    print("  - 2015/day25_part1.py")
-    print("\n✗ 无效文件名:")
-    print("  - solution.py")
-    print("  - day_one.py")
-    print("\n当前脚本创建的文件名包含年份和日期，符合要求！")
+    print("使用 get_data(day=X, year=Y) 明确指定，比文件名检测更可靠")
+    print("\n✓ 推荐用法:")
+    print("  from aocd import get_data")
+    print("  data = get_data(day=1, year=2025)")
+    print("\n✓ 文件命名约定:")
+    print("  - day1_2025_solution.py")
+    print("  - day15_2024_solution.py")
+    print("  - day25_2015_solution.py")
+    print("\n当前脚本创建的文件遵循这个约定！")
     print("="*70)
 
 

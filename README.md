@@ -20,56 +20,52 @@ echo "your_session_token_here" > ~/.config/aocd/token
 ### 2. 创建一个新的解题文件
 
 ```bash
-# 创建目录
-mkdir -p 2025/day01
-
-# 或者使用我们的setup脚本
+# 使用我们的setup脚本（推荐）
 python setup_day.py 1
 ```
 
+这会创建：
+- `2025/day01/day1_2025_solution.py`
+- `2025/day01/README.md`
+- `2025/day01/test_solution.py`
+
 ### 3. 编写解决方案
 
-在 `2025/day01/solution.py` 中：
+在 `2025/day01/day1_2025_solution.py` 中：
 
 ```python
 #!/usr/bin/env python3
-from aocd import data, submit
+from aocd import get_data, submit
 
-def part1(puzzle_data):
+# 获取题目数据（明确指定年份和日期）
+puzzle_data = get_data(day=1, year=2025)
+
+def part1(data):
     # 解析数据并解决Part 1
     return answer
 
-def part2(puzzle_data):
+def part2(data):
     # 解析数据并解决Part 2
     return answer
 
 if __name__ == "__main__":
-    answer1 = part1(data)
+    answer1 = part1(puzzle_data)
     print(f"Part 1: {answer1}")
-    submit(answer1, part="a")  # 可选：自动提交
+    # submit(answer1, part="a", day=1, year=2025)  # 可选：自动提交
 
-    answer2 = part2(data)
+    answer2 = part2(puzzle_data)
     print(f"Part 2: {answer2}")
-    submit(answer2, part="b")  # 可选：自动提交
+    # submit(answer2, part="b", day=1, year=2025)  # 可选：自动提交
 ```
 
 ### 4. 运行解决方案
 
 ```bash
 cd 2025/day01
-python solution.py
+python day1_2025_solution.py
 ```
 
-**重要提示：** `aocd` 库会自动从你的文件名中检测年份和日期。因此，你的文件名必须包含年份（2015或更高）和日期（1-25）。
-
-有效的文件名示例：
-- `2015/day01/solution.py`
-- `2025/day01_part1.py`
-- `day01_2025.py`
-
-无效的文件名：
-- `solution.py`
-- `day_one.py`
+**建议使用明确指定的方法：** 在代码中使用 `get_data(day=X, year=Y)`，这样更可靠，不需要依赖文件名检测。
 
 ## 项目结构
 
@@ -77,15 +73,18 @@ python solution.py
 Advent-of-Code/
 ├── .git/
 ├── .gitignore
-├── README.md
+├── README.md                 # 本文档
 ├── AOC_SETUP.md              # 详细设置指南
 ├── setup_day.py              # 每日setup脚本
+├── template/                 # 模板文件
+│   ├── solution.py
+│   └── test_solution.py
 ├── advent-of-code-data-main/ # aocd库源码
 └── [年份]/
     └── day[01-25]/
-        ├── solution.py        # 你的解决方案
-        ├── test_solution.py   # 测试脚本（可选）
-        └── README.md          # 每日记录（可选）
+        ├── day{dd}_{yyyy}_solution.py  # 解题文件（由setup_day.py生成）
+        ├── test_solution.py            # 测试脚本
+        └── README.md                   # 每日题目笔记
 ```
 
 ## 高级功能
@@ -154,13 +153,13 @@ aoc  # 测试所有输入
 
 ## 每日工作流程
 
-1. **获取题目**：访问 [AoC官网](https://adventofcode.com/2025)
-2. **创建目录**：`mkdir -p 2025/day01`
-3. **编写解决方案**：在 `solution.py` 中实现算法
-4. **测试**：使用示例数据验证逻辑
-5. **运行**：获取真实输入并计算答案
-6. **提交**：复制答案到AoC网站（或使用`submit()`）
-7. **保存**：`git add . && git commit -m "Day 01: Solve parts 1 and 2"`
+1. **获取题目**：访问 [AoC官网](https://adventofcode.com/2025/day/1)
+2. **创建目录**：`python setup_day.py 1`（或 `python setup_day.py 1 2025`）
+3. **查看题目**：打开 `2025/day01/README.md`，记录题目要点
+4. **编写解决方案**：在 `day1_2025_solution.py` 中实现算法
+5. **测试**：`python day1_2025_solution.py` 运行代码
+6. **提交答案**：在 AoC 网站提交，或使用 `submit()` 函数
+7. **保存**：`cd ../.. && git add 2025/day01/ && git commit -m "Day 01: Solve parts 1 and 2"`
 
 ## 有用的命令
 

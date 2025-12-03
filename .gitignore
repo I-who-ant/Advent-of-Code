@@ -3,6 +3,7 @@
 *.out
 target/
 dist/
+advent-of-code-data-main/
 
 # Personal data
 input.txt
